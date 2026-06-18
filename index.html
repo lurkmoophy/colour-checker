@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Colour Checker</title>
+  <meta name="description" content="Paste colours in any format and see each one rendered across all 16 web colour spaces." />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='42' fill='%23ff5a3c'/></svg>" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="/">
+        <span class="wordmark-dot"></span>
+        Colour&nbsp;Checker
+      </a>
+      <nav class="meta-nav">
+        <span class="tag">16 colour spaces</span>
+        <span class="display-gamut" data-display-gamut title="Detecting display gamut…">display&nbsp;·&nbsp;…</span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>Colour&nbsp;Checker</h1>
+      <p class="lede">
+        Paste colours in any format: <code>hex</code>, <code>rgb</code>, <code>oklch</code>,
+        <code>lab</code>, <code>color()</code>. Each one is rendered across
+        <em>all 16 web colour spaces</em>, side by side.
+      </p>
+    </section>
+
+    <section class="composer">
+      <div class="composer-head">
+        <label for="input">Your colours</label>
+        <div class="composer-actions">
+          <button type="button" class="ghost" data-sample>Load sample</button>
+          <button type="button" class="ghost" data-clear>Clear</button>
+        </div>
+      </div>
+      <textarea id="input" spellcheck="false" autocomplete="off"
+        placeholder="#ff5436&#10;oklch(0.7 0.18 145)&#10;rgba(0, 179, 255, 0.85)&#10;color(display-p3 1 0 0.4)&#10;rebeccapurple"></textarea>
+      <p class="composer-hint">
+        One colour per line. Hex and names can be comma-separated.
+        <span class="count" data-count></span>
+      </p>
+    </section>
+
+    <section class="results" data-results aria-live="polite"></section>
+    <section class="empty" data-empty hidden>
+      <p>Add colours above to see them.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>Built by <a href="https://lurkmoophy.com">lurkmoophy</a></span>
+    </div>
+  </footer>
+
+  <div class="toast" data-toast hidden></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

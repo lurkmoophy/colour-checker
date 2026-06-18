@@ -1,0 +1,20 @@
+# Static site — no build step. Netlify just serves the repo root.
+[build]
+  publish = "."
+  command = ""
+
+# Long-cache the immutable assets; keep HTML fresh.
+[[headers]]
+  for = "/*.js"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*.css"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
